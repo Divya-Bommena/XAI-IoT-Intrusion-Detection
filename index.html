@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>IoT Intrusion Detection Dashboard</title>
+</head>
+<body>
+    <h1>IoT Intrusion Detection System</h1>
+
+    <form method="POST" action="/predict">
+        id: <input type="number" step="any" name="id" placeholder="e.g. 3" required><br><br>
+        rate: <input type="number" step="any" name="rate" placeholder="e.g. 0.00005" required><br><br>
+        sttl: <input type="number" step="any" name="sttl" placeholder="e.g. 0.13839" required><br><br>
+        sload: <input type="number" step="any" name="sload" placeholder="e.g. 0.00015" required><br><br>
+        dload: <input type="number" step="any" name="dload" placeholder="e.g. 0.02" required><br><br>
+        ct_srv_src: <input type="number" step="any" name="ct_srv_src" placeholder="e.g. 0.05" required><br><br>
+        ct_state_ttl: <input type="number" step="any" name="ct_state_ttl" placeholder="e.g. 0.1667" required><br><br>
+        ct_dst_ltm: <input type="number" step="any" name="ct_dst_ltm" placeholder="e.g. 0.02" required><br><br>
+        ct_src_dport_ltm: <input type="number" step="any" name="ct_src_dport_ltm" placeholder="e.g. 0.0" required><br><br>
+        ct_dst_sport_ltm: <input type="number" step="any" name="ct_dst_sport_ltm" placeholder="e.g. 0.0" required><br><br>
+        ct_dst_src_ltm: <input type="number" step="any" name="ct_dst_src_ltm" placeholder="e.g. 0.0392" required><br><br>
+        ct_src_ltm: <input type="number" step="any" name="ct_src_ltm" placeholder="e.g. 0.01695" required><br><br>
+        ct_srv_dst: <input type="number" step="any" name="ct_srv_dst" placeholder="e.g. 0.0" required><br><br>
+        state_CON: <input type="number" step="any" name="state_CON" placeholder="e.g. 0.0" required><br><br>
+        state_INT: <input type="number" step="any" name="state_INT" placeholder="e.g. 0.0" required><br><br>
+
+        <button type="submit">Predict</button>
+    </form>
+
+    {% if prediction %}
+        <h2>Result: {{prediction}}</h2>
+    {% endif %}
+
+    {% if contributions %}
+        <h3>Explanation</h3>
+        <ul>
+            {% for feature, value in contributions.items() %}
+                <li>
+                    <strong>{{ feature }}:</strong>
+                    {{ "Increased" if value > 0 else "Decreased" }} risk
+                    ({{ "%.4f"|format(value) }})
+                </li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+</body>
+</html>
